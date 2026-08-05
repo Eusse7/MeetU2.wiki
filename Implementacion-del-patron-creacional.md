@@ -18,3 +18,32 @@ Diagrama de interacion:
 Diagrama de clases:
 
 <img width="700" height="708" alt="Diagrama_clases drawio" src="https://github.com/user-attachments/assets/ef0fc6a7-6bd9-4fd4-aebf-9d3969ca02e6" />
+
+<br>
+
+**Evidencia del funcionamiento:**
+
+
+<img width="525" height="481" alt="Captura de pantalla 2026-08-05 143827" src="https://github.com/user-attachments/assets/cbd9cb4e-35dc-41fe-a4ca-a6d25cf66327" />
+
+**Muestra del Fabric Method**
+
+
+<img width="849" height="330" alt="image" src="https://github.com/user-attachments/assets/dbdfa675-676c-4230-a458-a55f922d0195" />
+
+
+Evidencia de los dos métodos de notificación distintos usados.
+
+<img width="471" height="37" alt="Captura de pantalla 2026-08-05 143905" src="https://github.com/user-attachments/assets/53cf4329-5d33-4e6b-8afa-425bdfc5b061" />
+
+
+
+<img width="463" height="65" alt="Captura de pantalla 2026-08-05 144006" src="https://github.com/user-attachments/assets/a3b6346d-b1ba-47cf-9cf4-a6b96f310615" />
+
+**Muestra del Builder**
+
+<img width="893" height="488" alt="image" src="https://github.com/user-attachments/assets/bd963cf1-2ca1-4397-8a7e-a02f2d79028a" />
+
+
+<img width="830" height="297" alt="Captura de pantalla 2026-08-05 144805" src="https://github.com/user-attachments/assets/1940c81d-e140-48dc-ba82-ea1cc503f170" />
+
