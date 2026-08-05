@@ -4,7 +4,7 @@ Solucion arquitectonica:
 
 -Capa de interfaz Django (View): se implemento una view basada en clase (CBV) cuya unica responsabilidad es capturar datos del request HTTP y delegar la ejecucion al servicio, manteniendose por debajo de las 15 lineas de codigo 
 
--Service layer: Se creo **reservas** en services.py para centrarlizar el algoritmo del negocio y orquestar el fujo entre las entidades
+-Service layer: Se creo **reservasService** en services.py para centrarlizar el algoritmo del negocio y orquestar el fujo entre las entidades
 
 -Builder(capa de dominio): Se implemento **reserva_builder** dentro de domain/ para construir la reserva paso a paso mediante una fluent interface garantizando que el objeto sea válido (ej. llamando a verificarDisponibilidad() en la Experiencia) antes de invocar el método .save().
 
