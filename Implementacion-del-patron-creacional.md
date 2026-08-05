@@ -8,7 +8,7 @@ Solucion arquitectonica:
 
 -Builder(capa de dominio): Se implemento **reserva_builder** dentro de domain/ para construir la reserva paso a paso mediante una fluent interface garantizando que el objeto sea válido (ej. llamando a verificarDisponibilidad() en la Experiencia) antes de invocar el método .save().
 
-- factory (capa de infraestructura): Se creo **notificador_factory** en infra/ para decidir si instanciar un procesador de pagos real o un mock de pruebas, dependiendo de las variables de entorno (ENV_TYPE).
+-factory (capa de infraestructura): Se creo **notificador_factory** en infra/ para decidir si instanciar un procesador de pagos real o un mock de pruebas, dependiendo de las variables de entorno (ENV_TYPE).
 
 Diagrama de clases:
 
