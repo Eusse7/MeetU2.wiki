@@ -12,4 +12,4 @@ Solucion arquitectonica:
 
 Diagrama de clases:
 
-<img width="1524" height="1708" alt="Diagrama_clases drawio" src="https://github.com/user-attachments/assets/ef0fc6a7-6bd9-4fd4-aebf-9d3969ca02e6" />
+<img width="700" height="1708" alt="Diagrama_clases drawio" src="https://github.com/user-attachments/assets/ef0fc6a7-6bd9-4fd4-aebf-9d3969ca02e6" />
