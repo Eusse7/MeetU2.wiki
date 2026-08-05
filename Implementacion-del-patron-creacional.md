@@ -13,8 +13,7 @@ Se separó el flujo de "Crear Reserva" en tres capas, siguiendo el patrón Servi
 -factory (capa de infraestructura): Se creo **notificador_factory** en infra/ para decidir si instanciar un procesador de pagos real o un mock de pruebas, dependiendo de las variables de entorno (ENV_TYPE).
 Diagrama de interacion:
 <p align="center">
-  img width="362" height="332" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/d77d461c-3641-482b-ba33-b5721c89d922" />
-
+<img width="362" height="332" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/d77d461c-3641-482b-ba33-b5721c89d922" />
 </p>
 <img width="362" height="332" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/d77d461c-3641-482b-ba33-b5721c89d922" />
 
