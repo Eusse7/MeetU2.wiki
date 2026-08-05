@@ -10,4 +10,6 @@ Solucion arquitectonica:
 
 - factory (capa de infraestructura): Se creo **notificador_factory** en infra/ para decidir si instanciar un procesador de pagos real o un mock de pruebas, dependiendo de las variables de entorno (ENV_TYPE).
 
+Diagrama de clases:
+
 <img width="1524" height="1708" alt="Diagrama_clases drawio" src="https://github.com/user-attachments/assets/ef0fc6a7-6bd9-4fd4-aebf-9d3969ca02e6" />
