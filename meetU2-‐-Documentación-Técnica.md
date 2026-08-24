@@ -1,0 +1,3 @@
+¡Bienvenido a la Wiki oficial de meetU2!meetU2 es una plataforma diseñada para descubrir y reservar experiencias sociales compartidas. 
+Este repositorio contiene el desarrollo del Backend (API REST) correspondiente a la Entrega No. 1: Núcleo de Negocio y Exposición de API Profesional del curso de Arquitectura de Software 2026. 
+ A continuación, se detalla la justificación de las decisiones de diseño adoptadas para garantizar un sistema escalable, desacoplado y de grado empresarial.
