@@ -144,3 +144,43 @@ Que el titular sea el único que puede cancelar su reserva, o que solo el
 organizador propietario valide un ticket, se comprueba dentro del caso de uso
 (`UsuarioNoAutorizado`). El Gateway dice *quién eres*; el servicio decide *qué
 puedes hacer*.
+
+---
+
+## 4. Patrones Creacionales
+
+Los dos patrones exigidos están implementados donde resuelven un problema real
+del sistema, no como demostración académica.
+
+| Patrón | Clase | Archivo | Problema que resuelve |
+|---|---|---|---|
+| **Builder** | `ExperienciaBuilder` | `apps/catalogo/application/builders.py` | Construir la entidad más compleja del sistema con validación por pasos |
+| **Factory** | `NotificadorFactory` | `apps/notificaciones/infrastructure/factories.py` | Elegir el canal de notificación por configuración, no por código |
+
+### Builder — `ExperienciaBuilder`
+
+#### Por qué `Experiencia` es la entidad más compleja
+
+Trece campos, de los cuales cinco son opcionales y **tres son derivados**:
+
+- `cupo_disponible` nace del `cupo_maximo` (invariante: al publicar, todo el cupo
+  está libre);
+- `estado` depende de si se publica de inmediato o queda en borrador;
+- `precio` puede resultar de aplicar un descuento sobre el precio base.
+
+Además agrega organizador, ubicación, agenda, aforo y clasificación, y cada uno
+tiene su propia regla de validez.
+
+#### Por qué Builder y no un constructor
+
+Un `Experiencia(...)` con trece argumentos falla tarde y con un mensaje pobre:
+"algo está mal". El Builder valida **en el paso culpable**, invocando la política
+de dominio que corresponde:
+
+### Factory — `NotificadorFactory`
+
+#### El problema
+
+Al crear, confirmar o cancelar una reserva hay que avisar al asistente. El canal
+depende del entorno: consola en desarrollo, correo en producción, push en la app
+móvil. **Ningún servicio de negocio debería enterarse de esa decisión.**. Por ello, se creó el Factory.
