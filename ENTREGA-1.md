@@ -13,6 +13,54 @@ Dentro de cada contexto (ej. `catalogo`, `reservas`, `identidad`), se implementa
 
 **Ventaja:** Esta estricta segregación respeta el Principio de Responsabilidad Única (SRP) de SOLID y nos permite cambiar el ORM, la interfaz de presentación o el canal de notificaciones (vía Factories) sin tocar ni una línea del código de negocio central.
 
+### La estructura elegida
+
+```
+MeetU2/
+├── config/                    # Configuración del proyecto (settings, urls, wsgi)
+├── apps/
+│   ├── shared/                # Núcleo compartido (kernel)
+│   ├── identidad/             # Contexto acotado: personas y reputación
+│   ├── catalogo/              # Contexto acotado: qué se ofrece, dónde y con qué aforo
+│   ├── reservas/              # Contexto acotado: cupos comprometidos y asistencia
+│   ├── notificaciones/        # Módulo de soporte (sin dominio propio)
+│   ├── pagos/  social/        # Contextos previstos para la Entrega 2
+│   └── frontend/              # Capa de presentación web (consume la API)
+├── docs/wiki/                 # Esta documentación
+├── conftest.py  pytest.ini    # Configuración de pruebas
+└── manage.py  requirements.txt
+```
+
+**Eje vertical — un paquete por contexto acotado.** Los tres módulos de negocio
+salen directamente del *Strangler Test* de la Actividad 1: Identidad/Social,
+Experiencias y Transaccional. Cada uno es autocontenido: sus entidades, reglas,
+casos de uso, persistencia, endpoints y pruebas viven juntos.
+
+**Eje horizontal — arquitectura hexagonal dentro de cada contexto.**
+
+```
+apps/reservas/
+├── domain/              # El negocio. No importa Django salvo models.Model
+│   ├── models.py        #   entidades: estructura e integridad de datos
+│   ├── enums.py         #   vocabulario cerrado (estados)
+│   ├── policies.py      #   REGLAS: montos, reembolsos, transiciones, ventanas
+│   └── exceptions.py    #   errores de negocio con su código HTTP
+├── application/         # Los casos de uso
+│   ├── ports.py         #   interfaces de lo que el caso de uso necesita
+│   ├── dtos.py          #   contratos de entrada/salida, inmutables
+│   └── services.py      #   orquestación: un caso de uso, una clase
+├── infrastructure/      # Los detalles reemplazables
+│   ├── repositories.py  #   implementación de los puertos con el ORM
+│   └── adapters.py      #   traducción hacia otros contextos
+├── api/                 # La entrega HTTP
+│   ├── serializers.py   #   validación de forma y formato de salida
+│   ├── views.py         #   APIView: validar → delegar → responder
+│   └── urls.py
+├── container.py         # Composition Root: qué implementación recibe cada servicio
+└── tests/
+```
+
+
 ---
 
 ## 2. Diagrama de Secuencia: Funcionalidad Más Compleja
