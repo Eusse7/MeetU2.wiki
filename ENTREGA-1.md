@@ -126,3 +126,21 @@ El sistema está arquitectónicamente listo para escalar y ser expuesto a travé
 2. **Puertos como fachadas (Anti-Corruption Layers):** Cuando el contexto `Reservas` necesita hablar con `Catálogo`, lo hace a través de un `CatalogoPort` abstracto y un adaptador, en lugar de consultar la base de datos del Catálogo directamente.
 3. **Punto de Inserción para API Gateway (Patrón BFF):** En la actualidad, servicios como `ListarReservasUsuarioService` funcionan encolando llamadas a los repositorios para hacer la composición de los datos (BFF interno). Si el sistema evoluciona, el API Gateway será quien absorba esta responsabilidad de composición (BFF - Backend for Frontend), enrutando las peticiones a los distintos microservicios extraídos (Catálogo y Reservas) y combinando el JSON de salida sin necesidad de reescribir la lógica pura.
 4. **Resiliencia distribuida:** La manera en la que los módulos están aislados permite que el módulo de notificaciones y pagos (eventualmente de terceros) sean llamados de manera asíncrona, tolerando fallos parciales requeridos al estar orquestados por un Gateway empresarial en el futuro.
+
+### Qué asume el Gateway y qué asume cada servicio
+
+| Responsabilidad | Gateway | Servicio |
+|---|---|---|
+| Enrutamiento por prefijo, versionado | sí | |
+| Autenticación y emisión/validación de token | sí | consume la identidad ya validada |
+| Rate limiting, CORS, TLS | sí | |
+| Agregación de respuestas (BFF) | sí | |
+| Trazas distribuidas (`X-Request-ID`) | sí, propaga | sí, registra |
+| Reglas de negocio, invariantes | | sí |
+| Autorización fina (¿es *este* organizador?) | | sí |
+
+Un detalle: **la autorización de negocio no se delega al Gateway**.
+Que el titular sea el único que puede cancelar su reserva, o que solo el
+organizador propietario valide un ticket, se comprueba dentro del caso de uso
+(`UsuarioNoAutorizado`). El Gateway dice *quién eres*; el servicio decide *qué
+puedes hacer*.
