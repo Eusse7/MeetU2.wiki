@@ -1,7 +1,5 @@
 
-# Módulo estrangulado: Pagos → microservicio **Flask** servido en
-`/api/v2/pagos`, detrás de **Nginx**, orquestado con **Docker Compose**.
-
+# Módulo estrangulado: Pagos → microservicio 
 ---
 
 ## 1. Contexto
