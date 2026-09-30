@@ -1,1 +1,0 @@
-Wiki taller #2 
