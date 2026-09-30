@@ -269,42 +269,9 @@ responden.
 
 ---
 
-## 5. Cómo ejecutarlo y verificarlo
 
-```bash
-docker compose up --build          # primera vez: migra y carga datos demo
-# Front:          http://localhost:8080/
-# API legada:     http://localhost:8080/api/v1/catalogo/experiencias
-# Microservicio:  http://localhost:8080/api/v2/pagos/salud
-```
 
-Recorrido de demostración:
-
-1. **Descubrir** → iniciar sesión con `andres@meetu2.co` y reservar un cupo.
-2. **Mis reservas** → elegir medio de pago y *Resultado simulado*:
-   * "Rechazado por el emisor" → `402 pago_rechazado` (servido por Flask).
-   * "Aprobado" → `201`, la reserva pasa a `CONFIRMADA` en Django.
-3. Intentar confirmar por la ruta legada con una referencia inventada:
-   ```bash
-   curl -X POST http://localhost:8080/api/v1/reservas/reservas/<id>/confirmacion \
-        -H 'Content-Type: application/json' -d '{"referencia_pago":"TX-FAKE"}'
-   # 409 {"error": {"codigo": "pago_no_verificado", ...}}
-   ```
-4. **Cancelar** con más de 24 h de antelación → Django calcula el porcentaje y
-   Flask ejecuta el reembolso (`REEMBOLSO_PARCIAL` / `REEMBOLSADO`).
-5. **Soy organizador** (`laura@meetu2.co`) → tarjeta *Liquidación* con el neto
-   a desembolsar (cobrado − comisión − reembolsos).
-
-Pruebas:
-
-```bash
-pytest                              # monolito: 117 pruebas
-cd services/pagos && pytest         # microservicio: 37 pruebas
-```
-
----
-
-## 6. Impacto esperado en el sistema
+## 5. Impacto esperado en el sistema
 
 | Dimensión | Antes (monolito) | Después (Strangler) |
 |---|---|---|
