@@ -1,9 +1,6 @@
-# Migración a Microservicios (Strangler Pattern)
 
-> Taller 02 · Arquitectura de Software 2026 · Grupo 4 — MeetU2
->
-> **Módulo estrangulado: Pagos** → microservicio **Flask** servido en
-> `/api/v2/pagos`, detrás de **Nginx**, orquestado con **Docker Compose**.
+# Módulo estrangulado: Pagos → microservicio **Flask** servido en
+`/api/v2/pagos`, detrás de **Nginx**, orquestado con **Docker Compose**.
 
 ---
 
