@@ -1,6 +1,5 @@
 
 # Módulo estrangulado: Pagos → microservicio 
----
 
 ## 1. Contexto
 
