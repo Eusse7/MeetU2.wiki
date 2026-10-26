@@ -1,7 +1,8 @@
 # Arquitectura del Sistema — Entregable No. 2
 **Proyecto de Curso:** Arquitectura de Software 2026-II  
 **Docente:** Prof. Nicolás Ramírez Vélez  
-**Estudiantes:** Yesid Hurtado, Jhon Pulgarín, Andrés Eusse
+**Estudiantes:** Yesid Hurtado, Jhon Pulgarín, Andrés Eusse.
+
 **Plataforma:** MeetU2 — Sistema de Experiencias y Conexiones Locales
 
 ---
